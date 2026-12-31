@@ -3,36 +3,57 @@
     <channel>
         <title>Vireo</title>
         <item>
-            <title>1.0.1</title>
-            <pubDate>Wed, 23 Dec 2026 16:34:01 -0500</pubDate>
+            <title>1.1.0</title>
+            <pubDate>Thu, 31 Dec 2026 11:05:30 -0500</pubDate>
             <link>https://github.com/InvurseStudio/Vireo-app</link>
-            <sparkle:version>843</sparkle:version>
-            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:version>863</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Vireo 1.0.1
+            <description sparkle:format="markdown"><![CDATA[## Vireo 1.1.0
 
-Vireo 1.0.1 (Mac and Windows) makes web search, live weather, and online research much more reliable — all with no accounts or search API keys required.
+Vireo 1.1.0 (**Mac and Windows**) brings native GPU vision across all supported model families, a private on-device Documents knowledge base, Projects and Daily Briefing, Model Context Protocol (MCP) integrations, Anthropic `/v1/messages` and OpenAI `/v1/responses` APIs, CUDA MoE expert RAM offloading for 12–16 GB NVIDIA GPUs, and SHA-256 verified in-app updates on Windows.
 
 ### What's new
 
-- **Live weather that actually works.** Asking "What's the weather?" or checking the forecast for any city now returns structured current conditions and a 7-day forecast in °C and °F via Open-Meteo (with `wttr.in` fallback). If you don't name a city, Vireo estimates your area from your connection, tells you it did, and offers to check a specific city.
-- **Better free web search for research.** `search_web` now runs DuckDuckGo Instant Answers alongside web search for quick factual summaries, returns up to 8 deduplicated results (capped at 2 per domain so one site doesn't crowd out the list), blends in Bing results when DuckDuckGo is sparse, and guides the assistant to open promising pages instead of repeating searches.
-- **Reads modern and JavaScript-heavy web pages.** `fetch_url` uses updated browser headers, extracts page titles, meta descriptions, and JSON-LD article data, handles nested navigation and hidden HTML blocks cleanly, and now automatically falls back to a private, in-memory web view (`WKWebView` on Mac, InPrivate `WebView2` on Windows — no saved cookies or history, public internet addresses only) when a site blocks plain requests or needs JavaScript to render.
-- **Faster multi-source research.** When the assistant opens several web pages or runs multiple searches in one step, they now run concurrently instead of one at a time.
-- **Clearer tool guidance & engine sizing.** Live chats get focused instructions for using web search and trying alternative sources when a site blocks access (leaving offline benchmarks unchanged), and Gemma 4's automatic context sizing now accounts for sliding-window KV rings accurately.
+#### Vision, knowledge & workflows
+- **Native GPU vision across all supported model families.** Attach images directly in chat (or send base64 / `image_url` inputs over `/v1`) with **Gemma 4** (`gemma4v` & `gemma4uv`), **Qwen 4 VL** (`qwen3vl_merger`), **Inkling 2 Mini** (`inkling2v`), and **Muse Glimmer 1.5** (`muse-glimmer-1.5`) when a companion `mmproj` file is installed. Vision encoding runs 100% on GPU (Metal on Mac, CUDA on Windows) with native macOS ImageIO and Windows WIC decoding (JPEG, PNG, WebP, HEIC, GIF, BMP, TIFF), and image attachments are enabled automatically whenever a vision projector is loaded.
+- **Local Documents knowledge base (`Settings › Documents`).** Watch local folders to index PDFs, Word, Excel, PowerPoint, Markdown, emails, and notes privately on-device with Okapi BM25 + local embeddings (`/v1/embeddings`), searchable across chats via `search_documents`.
+- **Projects & Daily Briefing (`Settings › Projects`).** Group custom instructions, pinned folders, and scoped project notes into isolated workspaces, link chats to a project from the chat inspector, and generate an on-device **Daily Briefing** straight from the sidebar.
+- **Model Context Protocol integrations (`Settings › Integrations`).** Connect local `stdio` commands or Streamable HTTP MCP servers (`mcp.json`) with per-tool approvals and untrusted-output tainting, including silent `.cmd`/`.exe` resolution on Windows.
+
+#### Engine & developer APIs
+- **CUDA MoE expert RAM offloading (Windows / NVIDIA).** Large mixture-of-experts models like **Qwen 4 35B-A3B** and **Gemma 4 26B-A4B** now run smoothly on 12–16 GB RTX GPUs by keeping attention, embeddings, routers, and hot experts in VRAM while streaming cold routed experts from host RAM with automatic VRAM budgeting.
+- **Smarter KV cache sizing (`--kv-cache auto|f16|q8_0`).** Automatic KV cache precision chooses 8-bit (`Q8_0`, ~2× context capacity) on Macs with ≤ 24 GB unified memory and Windows PCs with ≤ 24 GB RAM/VRAM, while keeping Qwen 4 on FP16 to preserve quality — configurable in Settings and Syrinx Manager.
+- **Developer APIs for coding agents.** Local `/v1` now supports structured JSON Schema outputs (`response_format`), the Anthropic Messages API (`/v1/messages` + `/count_tokens`) for tools like **Claude Code**, OpenAI Responses (`/v1/responses`), `/v1/embeddings`, per-key concurrency & daily token quotas with usage stats, and live standalone model hot-swapping (`/api/models/load`).
+- **Prefix-safe rolling summaries & single-source model inspection.** Long chats summarize older turns at KV-prefix-safe cut points so the KV cache stays warm across turns, and both Vireo and Syrinx Manager delegate architecture, quantization, drafter, and vision projector inspection directly to `syrinx-server inspect` / `catalog`.
+
+#### Mac & Windows reliability & packaging
+- **Mac UI & remote scoping fixes.** Fixed an intermittent macOS chat-switching bug where opening another chat could trigger an endless window/inspector resize animation loop; added per-device approval and client-tool scoping for paired remote devices; added a Homebrew Cask manifest (`vireo.rb`).
+- **Verified in-app updates on Windows.** **Settings › About** now downloads signed Windows releases directly, verifies their SHA-256 digest before launching Inno Setup, and ships alongside a verified WinGet manifest (`InvurseStudio.Vireo`).
+
+### Verification
+
+- **Apple Silicon (M5 Max, 6 flagship models):** **102/102 (100%)** on the 1.1 API + Vision suite across all 5 vision projectors (`gemma4v`, `gemma4uv`, `qwen3vl_merger`, `inkling2v`, `muse-glimmer-1.5`), **185/192** on Aurelia Full (up from 184/192 in 1.0, with Gemma 4 31B and Inkling 2 Mini both sweeping 32/32), and **172/174** on Everyday with **0 server errors**.
+- **Windows / NVIDIA CUDA (RTX 5080, 16 GB VRAM):** All 9 CUDA vision kernels matched CPU reference, **Qwen 4 35B-A3B** ran via automatic MoE RAM offloading in 13.6 GiB VRAM, and live `api-compat` passed **14/14** across Gemma 4 12B, Qwen 4 35B-A3B, and Inkling 2 Mini.
 
 ### Good to know
 
-- Upgrading from Vireo 1.0.0 (or 0.9.x / 0.10.0 on Mac) keeps your chats, memories, approvals, skills and settings.
-- Everything else in [1.0.0](https://github.com/InvurseStudio/Vireo-app/releases/tag/v1.0.0) is unchanged.
+- Upgrading from Vireo 1.0.x (or 0.9.x / 0.10.0 on Mac) keeps all existing chats, memories, approvals, skills, models, and settings.
+- Direct image attachments in chat require a companion `mmproj` file alongside a supported vision model; on-device OCR for local images and scanned PDFs continues to work with every model.
+- Includes all security and reliability updates from [1.0.1](https://github.com/InvurseStudio/Vireo-app/releases/tag/v1.0.1) (live weather, concurrent web research, WebView2/WKWebView SSRF hardening, and Muse 1.5 + DFlash-2 support).
 
 ### Requirements
 
 - **Mac:** Apple silicon (M1 or later) and **macOS 15 (Sequoia) or later**.
 - **Windows:** **Windows 10 (2004+) or Windows 11** (x64) with an **NVIDIA RTX 20-series or newer GPU** (driver R570 / CUDA 12.8+ compatible), or any Windows PC paired with Vireo on a Mac.
+
+### Checksums (SHA-256)
+
+- `Vireo-1.1.0-arm64.dmg`: `e7e082dc185fc656e56d4e40a546b49bea8f626cdd7324eca6915ee72dbe918a`
+- `Vireo-1.1.0-x64-Setup.exe`: `2d0aa52d8c48efbea0f60bfe309b16e7b714f6a6d40ab253a50ca5efde35083f`
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.0.1/Vireo-1.0.1-arm64.dmg" length="10658232" type="application/octet-stream" sparkle:edSignature="WrXDu2lZwFBKext93fwh0ar3wXYrqm225fBsQLfwX/gEu6ibZkKT4CbJ0K5TCEVj6Q7QKeA8caGMoClWMwlQAQ=="/>
+            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.1.0/Vireo-1.1.0-arm64.dmg" length="11680471" type="application/octet-stream" sparkle:edSignature="x1btFFCHi69iCf26727/Ae9NAYFwkXL4PGFU2R24DgQRxN8cS6SPrOBSwEsUyEN51myFvyuuO3N+fICi5uUnBw=="/>
         </item>
         <item>
             <title>0.10.0</title>
@@ -100,7 +121,7 @@ Everything else in [0.9.5](https://github.com/InvurseStudio/Vireo-app/releases/t
 
 A Mac with Apple silicon (M1 or later) and macOS 14 or later. Qwen 4 35B needs 64 GB of memory or more, its smaller version 48 GB. Inkling 2 Mini needs 48 GB, its smaller version 32 GB. Gemma 4 31B needs 32 GB, 26B 24 GB and 12B 16 GB.
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v0.10.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
+            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.1.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
         </item>
     </channel>
 </rss>
