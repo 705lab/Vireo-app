@@ -1,6 +1,6 @@
 # Vireo privacy policy
 
-_Last updated December 23, 2026, for Vireo 1.0.1 (Mac and Windows)._
+_Last updated December 31, 2026, for Vireo 1.1.0 (Mac and Windows)._
 
 Vireo (formerly InvurseChat) is made by Invurse Studio. It runs AI models on your own Mac or
 Windows PC, and it's built so that your conversations stay with you.
@@ -19,7 +19,19 @@ usage information, and has no servers that could.
 - **The model** runs locally on your GPU, on Vireo's own engine (Syrinx). Your messages
   are not sent to any AI service. The engine only accepts connections from your own computer.
   On Windows, you can optionally pair with Vireo running on your own Mac over your local network.
-- **Files you attach** are read locally, and a copy is kept with the chat.
+- **Files and images you attach** are read locally, and a copy is kept with the chat.
+  Attached images are decoded on-device (Apple ImageIO on Mac, Windows WIC on Windows) and
+  processed directly on your local GPU by the model's vision projector; images never leave
+  your computer.
+- **Documents knowledge base** (`Settings › Documents`). Folders you choose to watch are
+  indexed locally on your computer (full-text BM25 and local embeddings) inside Vireo's data
+  folder so the assistant can search them privately across chats. Nothing is uploaded.
+- **Projects** (`Settings › Projects`). Project instructions, scoped notes, and pinned folder
+  links are stored locally in Vireo's data folder.
+- **MCP integrations** (`Settings › Integrations`). Model Context Protocol servers are off
+  until you add them. Local `stdio` MCP servers run on your computer; Streamable HTTP MCP
+  servers connect only to the endpoint URL you configure. Each MCP tool waits for your
+  approval unless you allow it, and tool outputs are treated as untrusted data.
 - **Scheduled tasks** you set up run locally, and their results are saved as chats like any
   other. Changes a task wants to make wait for your approval, unless you chose "Don't ask
   again" for that kind of change. On Mac, a task can also start when new files arrive in a
@@ -77,15 +89,17 @@ Vireo connects to the internet only for these things:
 | A request needs the web (for example, you ask about current events) | DuckDuckGo (web search and instant answers), with Bing as a fallback | The search words |
 | You ask for the weather | Open-Meteo, with `wttr.in` as a fallback | The city name you asked about (or, if no city is named, an IP-based area lookup via `wttr.in` so local weather can be estimated) |
 | The assistant opens a web page | That website | A normal page request (if a page blocks plain requests or needs JavaScript, Vireo may load it in a private, in-memory web view — WebKit on Mac, InPrivate WebView2 on Windows — that stores no cookies or history) |
+| You configure a remote Streamable HTTP MCP server (Settings › Integrations) | The server URL you configured | Only the MCP tool requests and arguments you approve sending to that server |
 
 These services have their own privacy policies. The app never sends your chat
 history to them, only what the request needs.
 
 ## Other apps
 
-The OpenAI-compatible API is off until you turn it on in Settings › Developer.
-Then apps on your computer can use your model through it, with an API key if you ask
-for one. Other devices can't reach it.
+The local Developer API (OpenAI-compatible `/v1/chat/completions`, `/v1/responses`,
+`/v1/embeddings` and Anthropic-compatible `/v1/messages` for tools like Claude Code) is off
+until you turn it on in Settings › Developer. Then apps on your computer can use your model
+through it, with optional API keys and per-key quotas. Other devices can't reach it.
 
 ## Children
 
