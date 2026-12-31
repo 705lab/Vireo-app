@@ -26,18 +26,16 @@
 
 ---
 
-## Latest: Vireo 1.0.1
+## Latest: Vireo 1.1.0
 
-Vireo 1.0.1 (**Mac and Windows**) upgrades web search, live weather, and online research —
-all with no accounts or search API keys required. Asking for the weather returns live current
-conditions and a 7-day forecast via Open-Meteo (with `wttr.in` fallback), `search_web`
-combines DuckDuckGo Instant Answers with host-deduplicated results and Bing blending,
-`fetch_url` automatically falls back to a private, in-memory web view (`WKWebView` on Mac,
-InPrivate `WebView2` on Windows) for blocked or JS-heavy sites, and parallel web calls run
-concurrently. On Windows, 1.0.1 also adds **Muse Glimmer 1.5 30B** with automatic DFlash-2
-speculative drafting, auto-start on send, hardened WebView2 SSRF checks, and Settings/Preview
-parity with Mac.
-[Release notes](../../releases/tag/v1.0.1).
+Vireo 1.1.0 (**Mac and Windows**) brings **native GPU vision** across all supported model
+families (Gemma 4, Qwen 4 VL, Inkling 2 Mini, and Muse Glimmer 1.5), a private on-device
+**Documents knowledge base**, **Projects** and **Daily Briefing**, **Model Context Protocol
+(MCP)** integrations, **Anthropic `/v1/messages`** (for tools like Claude Code) alongside
+**OpenAI `/v1/responses`**, **`/v1/embeddings`**, and structured JSON Schema outputs,
+**CUDA MoE expert RAM offloading** for 12–16 GB NVIDIA GPUs, smart `--kv-cache auto` sizing,
+and **SHA-256 verified in-app updates** on Windows.
+[Release notes](../../releases/tag/v1.1.0).
 
 ## An agent, not just a chat window
 
@@ -48,16 +46,19 @@ works through each step and comes back with the work done, not just an answer.
 - *"Sort these donation requests against our policy and draft the replies in Mail."*
 - *"Fill the sponsorship template for Harbour Lane, then make a slide deck from it."*
 - *"Read these scanned receipts, check them against the travel policy and work out the per diems."*
+- *"Look at this screenshot and search my Design Docs folder for the layout rules."*
 - *"Every morning at 8, sum up yesterday's new files in Inbox."*
 
 **How a job runs**
 
 1. **It plans.** Longer jobs get a short checklist, and you can see the step it's on.
-2. **It uses real tools.** It reads Word, Excel, PowerPoint, PDF (including scanned PDFs and
-   images via on-device OCR), Pages, Numbers, Keynote and `.eml` files, writes Word, Excel,
-   PowerPoint and cleanly formatted PDFs, drafts unsent emails in Apple Mail, searches your
-   files, earlier chats and the web, checks your calendar and reminders, runs your Shortcuts,
-   and does sums with an exact calculator.
+2. **It uses real tools.** It sees attached images directly on your GPU (when a vision
+   projector is installed), searches folders you index in **Documents**, reads Word, Excel,
+   PowerPoint, PDF (including scanned PDFs and images via on-device OCR), Pages, Numbers,
+   Keynote and `.eml` files, writes Word, Excel, PowerPoint and cleanly formatted PDFs,
+   drafts unsent emails in Apple Mail, searches your files, earlier chats and the web, checks
+   your calendar and reminders, connects to your MCP tools, runs your Shortcuts, and does
+   sums with an exact calculator.
 3. **It follows your rules.** It reads the policy that applies, flags what doesn't
    fit, and marks things as pending until someone approves them.
 4. **It doesn't bluff.** If a reply says it saved, sent or changed something it
@@ -67,8 +68,10 @@ works through each step and comes back with the work done, not just an answer.
 6. **It learns.** Ask it to save how it did a job as a skill, and it remembers the
    people and facts that matter, once you approve.
 
-It can also work on its own: on a schedule, when new files arrive in a folder, or
-when a private link is opened on your Mac. Changes it wants to make still wait for you.
+Organize ongoing work into **Projects** with their own instructions, notes and folders,
+start your day with an on-device **Daily Briefing**, or let Vireo work on a schedule, when
+new files arrive in a folder, or when a private link is opened on your Mac. Changes it wants
+to make still wait for you.
 
 ## Why Vireo
 
@@ -77,16 +80,16 @@ when a private link is opened on your Mac. Changes it wants to make still wait f
 <td width="50%" valign="top">
 
 ### 🔒 Private by design
-The model runs on your Mac or PC and your chats are saved there. No account, no cloud,
-no analytics. Nothing to sign up for.
+The model runs on your Mac or PC and your chats, images and indexed documents stay there.
+No account, no cloud, no analytics. Nothing to sign up for.
 
 </td>
 <td width="50%" valign="top">
 
 ### ⚡ Its own engine
-Syrinx runs models straight on your GPU (Metal on Mac, CUDA on NVIDIA RTX), tuned for
-the models Vireo recommends, with automatic speculative drafting. One installer, nothing
-else to install.
+Syrinx runs models straight on your GPU (Metal on Mac, CUDA on NVIDIA RTX), with automatic
+speculative drafting, MoE expert RAM offloading on 12–16 GB RTX cards, and smart KV cache
+sizing. One installer, nothing else to install.
 
 </td>
 </tr>
@@ -95,17 +98,17 @@ else to install.
 
 ### 🔎 Pick your model
 Gemma 4, Qwen 3.5, Qwen 4, Inkling 2 Mini and Muse Glimmer 1.5 are tested and tuned for
-agent work. Search Hugging Face from the app for other GGUF models, see at a glance
-whether one fits your machine, or add a folder of models you already have, such as an LM
-Studio library.
+agent work — with native GPU vision when a companion `mmproj` is installed. Search Hugging
+Face from the app for other GGUF models, see at a glance whether one fits your machine, or
+add a folder of models you already have, such as an LM Studio library.
 
 </td>
 <td valign="top">
 
-### 📎 Works with your files
-Word, Excel, PowerPoint, PDFs, `.eml` emails, scanned receipts and text (plus Pages,
-Numbers, Keynote and unsent Apple Mail drafts on Mac). It reads them with on-device OCR,
-fills templates, updates spreadsheets, and creates documents, PDFs and slide decks.
+### 📎 Works with your files & images
+Attach images directly in chat, watch local folders in **Documents** for private full-text
+and local-embedding search, and work across Word, Excel, PowerPoint, PDFs, `.eml` emails,
+scanned receipts and text (plus Pages, Numbers, Keynote and unsent Apple Mail drafts on Mac).
 
 </td>
 </tr>
@@ -113,17 +116,19 @@ fills templates, updates spreadsheets, and creates documents, PDFs and slide dec
 <td valign="top">
 
 ### ✅ You stay in control
-Changing files, running commands and sending messages all wait for your approval —
-individually or in a single batch review. You see each step as it works, and **Undo this
-run** puts back any files it changed.
+Changing files, running commands, calling MCP tools and sending messages all wait for your
+approval — individually or in a single batch review. You see each step as it works, and
+**Undo this run** puts back any local files it changed.
 
 </td>
 <td valign="top">
 
 ### 🧩 Works with your other apps
-Other apps on your computer can use your model through an OpenAI-compatible API at
-`http://localhost:3000/v1` (including tool calling), like they would OpenAI or LM Studio.
-It's off until you turn it on in Settings › Developer.
+Connect local `stdio` or Streamable HTTP **MCP servers** (`Settings › Integrations`), or
+point other apps — including **Claude Code** — at Vireo's local API at
+`http://localhost:3000/v1` (OpenAI `/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`,
+structured JSON Schema outputs, and Anthropic `/v1/messages`, with optional keys and quotas).
+Off until you turn it on in **Settings › Developer**.
 
 </td>
 </tr>
@@ -131,8 +136,9 @@ It's off until you turn it on in Settings › Developer.
 <td valign="top">
 
 ### 🗓️ Keeps track of your day
-Ask what's on today, find a free hour, or add, move and complete events and
-reminders. Hand off routine jobs to run on a schedule or when new files arrive.
+Group work into **Projects**, open your **Daily Briefing** from the sidebar, ask what's on
+today, find a free hour, or add, move and complete events and reminders. Hand off routine
+jobs to run on a schedule or when new files arrive.
 
 </td>
 <td valign="top">
@@ -171,7 +177,15 @@ every check on it passes. All test data is fictional.
 Gemma 4 12B at 6 bits scored 87/89 (98%, 92 tok/s), Gemma 4 31B at 6 bits scored 87/89
 (98%, 43 tok/s) and Gemma 4 26B at 6 bits scored 86/89 (97%, 153 tok/s). Every tested model
 swept **14/14 (100%)** on Office Lite. Across all 44 Mac runs, models passed **959 of 979
-tasks (98.0%)** with **0 server errors**. Earlier reports:
+tasks (98.0%)** with **0 server errors**.
+
+**Vireo 1.1.0 verification:** Across all 6 flagship Q4 models on Apple M5 Max, every model
+passed **17/17** (**102/102, 100%**) on the 1.1 API + Vision suite across all 5 GPU vision
+projectors (`gemma4v`, `gemma4uv`, `qwen3vl_merger`, `inkling2v`, `muse-glimmer-1.5`),
+scored **185/192** on Aurelia Full (up from 184/192 in 1.0, with Gemma 4 31B and Inkling 2
+Mini both sweeping 32/32), and **172/174** on Everyday with **0 server errors**. On Windows
+(**NVIDIA RTX 5080, 16 GB VRAM**), all 9 CUDA vision kernels matched CPU reference and
+**Qwen 4 35B-A3B** ran via automatic MoE RAM offloading in 13.6 GiB VRAM. Earlier reports:
 [0.10.0 test report](test-results/Vireo-0.10.0-Test-Results.pdf) and
 [0.9 before-and-after report](test-results/Vireo-0.9-Before-After.pdf).
 
@@ -192,21 +206,22 @@ shows at a glance what fits your GPU's VRAM. These are the models Vireo is teste
 | Gemma 4 E2B | ~3.3 GB | 8 GB+ | 6 GB+ |
 | Gemma 4 E4B | ~5.2 GB | 12 GB+ | 8 GB+ |
 | Gemma 4 12B | ~7.0 GB | 16 GB+ | 12 GB+ |
-| Gemma 4 26B | ~14.4 GB | 24 GB+ | 16 GB+ |
+| Gemma 4 26B | ~14.4 GB | 24 GB+ | 16 GB+ (or 12 GB + RAM offload) |
 | Muse Glimmer 1.5 30B | ~15.7 GB | 32 GB+ | 24 GB+ |
 | Inkling 2 Mini (smaller) | ~17.6 GB | 32 GB+ | 24 GB+ (or 16 GB + 32 GB RAM) |
 | Gemma 4 31B | ~17.7 GB | 32 GB+ | 24 GB+ |
 | Inkling 2 Mini | ~22.9 GB | 48 GB+ | 32 GB+ (or 16–24 GB + 32 GB RAM) |
-| Qwen 4 35B (smaller) | ~36.2 GB | 48 GB+ | 48 GB+ |
-| Qwen 4 35B | ~50.9 GB | 64 GB+ | 64 GB+ |
+| Qwen 4 35B (smaller) | ~36.2 GB | 48 GB+ | 48 GB+ (or 16 GB + 48 GB RAM) |
+| Qwen 4 35B | ~50.9 GB | 64 GB+ | 64 GB+ (or 16 GB + 64 GB RAM) |
 
-Inkling 2 Mini is Thinking Machines' mixture-of-experts model: 26B in all, with only
-3.4B working on each word, so it's quick for its size — and on Windows it automatically
-spills overflow experts to system RAM on 16 GB cards. Qwen 4 35B-A3B and Gemma 4 26B
-work the same way. Muse Glimmer 1.5 30B is Meta's dense 30B reasoning model, paired with
-Meta's DFlash-2 speculative drafter. For agent jobs on your own files, models from Gemma 4
-12B up do noticeably better than the small E2B and E4B. Vireo also runs Qwen 3.5 and
-Qwen 3.8 27B.
+Inkling 2 Mini, Qwen 4 35B-A3B and Gemma 4 26B-A4B are mixture-of-experts models — only a
+fraction of their weights run on each word, so they're fast for their size, and on Windows
+Syrinx automatically spills overflow experts to system RAM on 12–16 GB RTX cards. Muse
+Glimmer 1.5 30B is Meta's dense 30B reasoning model, paired with Meta's DFlash-2 speculative
+drafter. Adding a companion `mmproj` file alongside Gemma 4, Qwen 4 VL, Inkling 2 Mini or
+Muse Glimmer 1.5 unlocks direct image attachments in chat. For agent jobs on your own files,
+models from Gemma 4 12B up do noticeably better than the small E2B and E4B. Vireo also runs
+Qwen 3.5 and Qwen 3.8 27B.
 
 ## Getting started
 
@@ -214,36 +229,30 @@ Qwen 3.8 27B.
 
 1. Open the DMG and drag **Vireo** to **Applications**.
 2. Open Vireo. Setup recommends a model for your Mac and downloads it.
-3. Ask a question, or give it a job. Attach files with **+** or by dragging them in.
+3. Ask a question, or give it a job. Attach files or images with **+** or by dragging them in.
 
 **On Windows**
 
-1. Run `Vireo-1.0.1-x64-Setup.exe` (installs per-user with no admin prompt required).
+1. Run `Vireo-1.1.0-x64-Setup.exe` (installs per-user with no admin prompt required).
 2. Open **Vireo** from the Start menu, open **Settings › Models**, and download a model (its companion drafter downloads automatically alongside it).
 3. Click **Start** and start chatting — or pair with Vireo on your Mac under **Settings › Mac connection**.
 
-### Upgrading from Vireo 0.9 or 0.10
+### Upgrading from earlier versions
 
-Upgrading from Vireo 0.9.x or 0.10.0 keeps your chats, memories, skills, approvals and
-settings. If you're coming from 0.9.0, Vireo copies your data across without touching
-0.9's folder, and **Settings › Advanced › Files from Vireo 0.9** moves your GGUF models
-into Vireo's folder and puts the rest of 0.9's files in the Trash. MLX models aren't
-supported; download the GGUF version from the app instead.
-
-**Not in 1.0, coming later:**
-
-- Direct image attachments in chat (Syrinx does not have vision input yet, though Vireo can
-  read text from local images and scanned PDFs with on-device OCR), indexed document search
-  across watched folders (folder-triggered scheduled tasks work today), the daily briefing,
-  and MCP servers.
+Upgrading from Vireo 1.0.x (or 0.9.x / 0.10.0 on Mac) keeps your chats, memories, skills,
+approvals, models and settings. If you're coming from 0.9.0 on Mac, Vireo copies your data
+across without touching 0.9's folder, and **Settings › Advanced › Files from Vireo 0.9**
+moves your GGUF models into Vireo's folder and puts the rest of 0.9's files in the Trash.
+MLX models aren't supported; download the GGUF version from the app instead.
 
 ## Updates
 
 - **Mac:** Vireo checks for new versions and installs them for you (you can turn this off in
   Settings, or choose **Vireo › Check for Updates…** at any time). Every update is signed,
   notarized, and verified before it's installed.
-- **Windows:** Vireo checks GitHub Releases for newer signed installers and lets you download
-  them from the main window or **Settings › About** (you can turn automatic checks off there).
+- **Windows:** Vireo checks GitHub Releases for newer signed installers, downloads them
+  directly from **Settings › About**, and verifies their SHA-256 digest before running the
+  installer (you can turn automatic checks off there, or update via WinGet).
 
 ## FAQ
 
@@ -267,23 +276,36 @@ Vireo. A syrinx is a songbird's voice box; a vireo is a songbird.
 </details>
 
 <details>
+<summary><strong>Can I attach images or connect Claude Code and MCP tools?</strong></summary>
+
+Yes. When a Gemma 4, Qwen 4 VL, Inkling 2 Mini, or Muse Glimmer 1.5 model has a companion
+`mmproj` file installed alongside it, Vireo unlocks native image attachments in chat (and
+vision inputs on `/v1`), running the vision encoder locally on your GPU. You can also connect
+local `stdio` or Streamable HTTP MCP servers in **Settings › Integrations**, or enable the
+local Developer API in **Settings › Developer** to use OpenAI clients or **Claude Code**
+(`/v1/messages`) against your local model.
+
+</details>
+
+<details>
 <summary><strong>Will it change my files or send emails without asking?</strong></summary>
 
-No. Writing, moving and deleting files, running commands, changing your calendar and
-sending Messages all wait for your approval (individually or in a batch confirmation sheet).
-When you ask Vireo to draft an email on Mac, it opens an unsent compose window in Apple Mail
-for you to review — it never sends emails on its own. You can choose "Don't ask again" for
-some kinds of change, but deleting files, running commands and Shortcuts always ask.
-**Undo this run** puts back any files a job changed, and deleted files go to the Trash (Mac)
-or Recycle Bin (Windows).
+No. Writing, moving and deleting files, running commands, calling MCP tools, changing your
+calendar and sending Messages all wait for your approval (individually or in a batch
+confirmation sheet). When you ask Vireo to draft an email on Mac, it opens an unsent compose
+window in Apple Mail for you to review — it never sends emails on its own. You can choose
+"Don't ask again" for some kinds of change, but deleting files, running commands and
+Shortcuts always ask. **Undo this run** puts back any local files a job changed, and deleted
+files go to the Trash (Mac) or Recycle Bin (Windows).
 
 </details>
 
 <details>
 <summary><strong>Does it work offline?</strong></summary>
 
-Yes. Once a model is downloaded, chats, agent jobs and on-device OCR work with no internet
-connection. Only web searches, model downloads and update checks need to go online.
+Yes. Once a model is downloaded, chats, native GPU vision, Documents folder search, agent
+jobs and on-device OCR all work with no internet connection. Only web searches, model
+downloads, update checks and remote HTTP MCP servers need to go online.
 
 </details>
 
