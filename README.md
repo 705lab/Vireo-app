@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/InvurseStudio/Vireo-app?label=latest&color=5B4FD6&style=flat-square" alt="Latest release"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/705lab/Vireo-app?label=latest&color=5B4FD6&style=flat-square" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-15%2B%20(Apple%20Silicon)-17171C?logo=apple&logoColor=white&style=flat-square" alt="macOS 15 or later (Apple Silicon)">
   <img src="https://img.shields.io/badge/Windows-10%2F11%20(NVIDIA%20RTX)-17171C?logo=windows&logoColor=white&style=flat-square" alt="Windows 10/11 (NVIDIA RTX)">
   <img src="https://img.shields.io/badge/engine-Syrinx-5B4FD6?style=flat-square" alt="Engine: Syrinx">
@@ -342,7 +342,7 @@ Along the way it grew into the app I wanted to use every day, then into an agent
 that can take real work off my plate, and now it runs on an engine of its own across
 Mac and Windows.
 
-It's made by one person at Invurse Studio in Canada. It's signed and notarized by Apple
+It's made by one person at [705lab.](https://705lab.ca) in Canada. It's signed and notarized by Apple
 on Mac, signed with Microsoft Azure Artifact Signing on Windows, and never collects your
 data. If something's rough or you have an idea, [let me know](#feedback). Feedback is how
 it gets better.
@@ -358,12 +358,12 @@ Vireo collects nothing: no accounts, analytics or tracking. Read the full
 ## Feedback
 
 Found a bug or have an idea? [Open an issue](../../issues/new) on GitHub, or email
-[hello@invursestudio.com](mailto:hello@invursestudio.com) if you don't have a GitHub
+[hello@705lab.ca](mailto:hello@705lab.ca) if you don't have a GitHub
 account.
 
 ---
 
 <p align="center">
   <img src="assets/VireoIcon.svg" alt="" width="28" height="28"><br>
-  Developed in Canada 🍁 by <strong>Invurse Studio</strong>
+  Developed in Canada 🍁 by <a href="https://705lab.ca"><strong>705lab.</strong></a>
 </p>

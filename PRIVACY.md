@@ -2,13 +2,13 @@
 
 _Last updated December 31, 2026, for Vireo 1.1.0 (Mac and Windows)._
 
-Vireo (formerly InvurseChat) is made by Invurse Studio. It runs AI models on your own Mac or
+Vireo (formerly InvurseChat) is made by 705lab. (formerly Invurse Studio). It runs AI models on your own Mac or
 Windows PC, and it's built so that your conversations stay with you.
 
 ## What we collect
 
 Nothing. Vireo has no accounts, analytics, crash reporting, advertising
-or tracking. Invurse Studio doesn't receive your chats, files, prompts or
+or tracking. 705lab. doesn't receive your chats, files, prompts or
 usage information, and has no servers that could.
 
 ## Where your data lives
@@ -112,4 +112,4 @@ If this policy changes, the new version will be posted here with a new date.
 
 ## Contact
 
-Questions: [hello@invursestudio.com](mailto:hello@invursestudio.com)
+Questions: [hello@705lab.ca](mailto:hello@705lab.ca)

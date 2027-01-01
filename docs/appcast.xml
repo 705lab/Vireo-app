@@ -5,7 +5,7 @@
         <item>
             <title>1.1.0</title>
             <pubDate>Thu, 31 Dec 2026 11:05:30 -0500</pubDate>
-            <link>https://github.com/InvurseStudio/Vireo-app</link>
+            <link>https://github.com/705lab/Vireo-app</link>
             <sparkle:version>863</sparkle:version>
             <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
@@ -41,7 +41,7 @@ Vireo 1.1.0 (**Mac and Windows**) brings native GPU vision across all supported 
 
 - Upgrading from Vireo 1.0.x (or 0.9.x / 0.10.0 on Mac) keeps all existing chats, memories, approvals, skills, models, and settings.
 - Direct image attachments in chat require a companion `mmproj` file alongside a supported vision model; on-device OCR for local images and scanned PDFs continues to work with every model.
-- Includes all security and reliability updates from [1.0.1](https://github.com/InvurseStudio/Vireo-app/releases/tag/v1.0.1) (live weather, concurrent web research, WebView2/WKWebView SSRF hardening, and Muse 1.5 + DFlash-2 support).
+- Includes all security and reliability updates from [1.0.1](https://github.com/705lab/Vireo-app/releases/tag/v1.0.1) (live weather, concurrent web research, WebView2/WKWebView SSRF hardening, and Muse 1.5 + DFlash-2 support).
 
 ### Requirements
 
@@ -53,12 +53,12 @@ Vireo 1.1.0 (**Mac and Windows**) brings native GPU vision across all supported 
 - `Vireo-1.1.0-arm64.dmg`: `e7e082dc185fc656e56d4e40a546b49bea8f626cdd7324eca6915ee72dbe918a`
 - `Vireo-1.1.0-x64-Setup.exe`: `2d0aa52d8c48efbea0f60bfe309b16e7b714f6a6d40ab253a50ca5efde35083f`
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v1.1.0/Vireo-1.1.0-arm64.dmg" length="11680471" type="application/octet-stream" sparkle:edSignature="x1btFFCHi69iCf26727/Ae9NAYFwkXL4PGFU2R24DgQRxN8cS6SPrOBSwEsUyEN51myFvyuuO3N+fICi5uUnBw=="/>
+            <enclosure url="https://github.com/705lab/Vireo-app/releases/download/v1.1.0/Vireo-1.1.0-arm64.dmg" length="11680471" type="application/octet-stream" sparkle:edSignature="x1btFFCHi69iCf26727/Ae9NAYFwkXL4PGFU2R24DgQRxN8cS6SPrOBSwEsUyEN51myFvyuuO3N+fICi5uUnBw=="/>
         </item>
         <item>
             <title>0.10.0</title>
             <pubDate>Wed, 09 Dec 2026 19:36:55 -0500</pubDate>
-            <link>https://github.com/InvurseStudio/Vireo-app</link>
+            <link>https://github.com/705lab/Vireo-app</link>
             <sparkle:version>721</sparkle:version>
             <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
@@ -115,13 +115,13 @@ Gemma 4 31B at 6 bits also got all 75 right. Every model from 12B up passed all 
 - Inkling 2 Mini's earlier Q8_0 and IQ4_NL downloads keep working.
 - Qwen 4 runs on Macs only for now.
 
-Everything else in [0.9.5](https://github.com/InvurseStudio/Vireo-app/releases/tag/v0.9.5) is unchanged.
+Everything else in [0.9.5](https://github.com/705lab/Vireo-app/releases/tag/v0.9.5) is unchanged.
 
 ### Requirements
 
 A Mac with Apple silicon (M1 or later) and macOS 14 or later. Qwen 4 35B needs 64 GB of memory or more, its smaller version 48 GB. Inkling 2 Mini needs 48 GB, its smaller version 32 GB. Gemma 4 31B needs 32 GB, 26B 24 GB and 12B 16 GB.
 ]]></description>
-            <enclosure url="https://github.com/InvurseStudio/Vireo-app/releases/download/v0.10.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
+            <enclosure url="https://github.com/705lab/Vireo-app/releases/download/v0.10.0/Vireo-0.10.0-arm64.dmg" length="10337156" type="application/octet-stream" sparkle:edSignature="Pdrn7ACVXoj/4BiyUgZuzbuKb194TX8Exei+1kjJNpV2xJ9fBe2438SCQDnmzQppnonqJOwMwaT42eVtohLjCg=="/>
         </item>
     </channel>
 </rss>
